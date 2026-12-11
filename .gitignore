@@ -6,6 +6,8 @@
 *.mr
 *.alib
 *.db
+*.out.sdc
+*.out.v
 
 
 # Prerequisites
