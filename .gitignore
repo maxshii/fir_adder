@@ -1,13 +1,12 @@
 *.log
 *.svf
-*.out
 *.pvl
 *.syn
 *.mr
 *.alib
 *.db
 *.out.sdc
-*.out.v
+
 
 
 # Prerequisites
