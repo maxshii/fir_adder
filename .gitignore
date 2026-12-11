@@ -1,3 +1,13 @@
+*.log
+*.svf
+*.out
+*.pvl
+*.syn
+*.mr
+*.alib
+*.db
+
+
 # Prerequisites
 *.d
 
