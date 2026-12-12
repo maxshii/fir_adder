@@ -1,50 +1,52 @@
-// ECE260A Lab 3 - Carry increment adder tree
-// keep the same input and output and the same input and output registers
-// change the combinational addition part to something more optimal
-// refer to Fig. 11.42(a) in W&H
-module fir4rca_u #(parameter w=16)(
-  input                      clk,
-                             reset,
+// ECE260A Lab 3 - 4:2 Carry-Save Adder (CSA) with behavioral final CPA
+module fir4rca_u #(parameter w = 16) (
+  input                 clk,
+                        reset,
   input         [w-1:0] a,
-  output logic  [w+1:0] s);
-// delay pipeline for input a
-  logic         [w-1:0] ar, br, cr, dr;
+  output logic  [w+1:0] s
+);
+  // Delay pipeline for input a
+  logic [w-1:0] ar, br, cr, dr;
 
-// carry increment adder tree
-  wire [w:0] sum0, sum1;
-  wire [w+1:0] sum;
+  // CSA tree signals
+  logic [w-1:0] sum_abc;
+  logic [w:0]   co_1;
+  logic [w:0]   sum_co_d;
+  logic [w-1:0] co_2;
+  logic [w+1:0] sum;
 
-  cia_16 adder0 (
-    .a(ar),
-    .b(br),
-    .c_in(1'b0),
-    .s(sum0)
-  );
+  // Stage 1: 3:2 CSA on ar, br, cr
+  always_comb begin
+    co_1[0] = 1'b0;
+    for (int i = 0; i < w; i++)
+      {co_1[i+1], sum_abc[i]} = ar[i] + br[i] + cr[i];
+  end
 
-  cia_16 adder1 (
-    .a(cr),
-    .b(dr),
-    .c_in(1'b0),
-    .s(sum1)
-  );
+  // Stage 2: 3:2 CSA on sum_abc, dr, co_1
+  always_comb begin
+    {co_2[0], sum_co_d[0]} = sum_abc[0] + dr[0];
+    for (int i = 1; i < w; i++)
+      {co_2[i], sum_co_d[i]} = sum_abc[i] + dr[i] + co_1[i];
+    sum_co_d[w] = co_1[w];
+  end
 
-  assign sum = sum0 + sum1;
+  // Final CPA: sum_co_d[w:0] + (co_2[w-1:0] << 1)
+  always_comb
+    sum = {1'b0, sum_co_d} + {1'b0, co_2, 1'b0};
 
-// sequential logic -- standardized for everyone
+  // Sequential logic -- standardized for everyone
   always_ff @(posedge clk)
-    if(reset) begin
-      ar <= 'b0;
-      br <= 'b0;
-      cr <= 'b0;
-      dr <= 'b0;
-      s  <= 'b0;
-    end
-    else begin
+    if (reset) begin
+      ar <= '0;
+      br <= '0;
+      cr <= '0;
+      dr <= '0;
+      s  <= '0;
+    end else begin
       ar <= a;
       br <= ar;
       cr <= br;
       dr <= cr;
       s  <= sum;
     end
-
 endmodule
