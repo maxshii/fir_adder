@@ -7,7 +7,7 @@ Report : power
         -analysis_effort low
 Design : fir4rca_u
 Version: Q-2019.12-SP5-3
-Date   : Fri Dec 11 17:24:09 2026
+Date   : Fri Dec 11 17:54:10 2026
 ****************************************
 
 
@@ -22,9 +22,6 @@ Wire Load Model Mode: segmented
 Design        Wire Load Model            Library
 ------------------------------------------------
 fir4rca_u              ZeroWireload      tcbn65gpluswc
-cia_16_1               ZeroWireload      tcbn65gpluswc
-cia_17                 ZeroWireload      tcbn65gpluswc
-cia_16_0               ZeroWireload      tcbn65gpluswc
 
 
 Global Operating Voltage = 0.9  
@@ -36,12 +33,12 @@ Power-specific unit information :
     Leakage Power Units = 1nW
 
 
-  Cell Internal Power  =   1.4558 mW   (82%)
-  Net Switching Power  = 318.4811 uW   (18%)
+  Cell Internal Power  =   1.4982 mW   (79%)
+  Net Switching Power  = 387.9552 uW   (21%)
                          ---------
-Total Dynamic Power    =   1.7742 mW  (100%)
+Total Dynamic Power    =   1.8862 mW  (100%)
 
-Cell Leakage Power     =  22.6026 uW
+Cell Leakage Power     =  28.8857 uW
 
 
                  Internal         Switching           Leakage            Total
@@ -51,9 +48,9 @@ io_pad             0.0000            0.0000            0.0000            0.0000 
 memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
 clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)
-register           1.2542            0.1686        7.2222e+03            1.4300  (  79.59%)
+register           1.2618            0.1649        7.4707e+03            1.4341  (  74.89%)
 sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
-combinational      0.2016            0.1498        1.5380e+04            0.3668  (  20.41%)
+combinational      0.2364            0.2231        2.1415e+04            0.4809  (  25.11%)
 --------------------------------------------------------------------------------------------------
-Total              1.4558 mW         0.3185 mW     2.2603e+04 nW         1.7968 mW
+Total              1.4982 mW         0.3880 mW     2.8886e+04 nW         1.9151 mW
 1

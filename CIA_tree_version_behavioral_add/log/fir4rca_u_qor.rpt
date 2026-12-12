@@ -3,18 +3,18 @@
 Report : qor
 Design : fir4rca_u
 Version: Q-2019.12-SP5-3
-Date   : Fri Dec 11 17:24:09 2026
+Date   : Fri Dec 11 17:54:10 2026
 ****************************************
 
 
   Timing Path Group 'clk'
   -----------------------------------
-  Levels of Logic:              19.00
-  Critical Path Length:          0.74
-  Critical Path Slack:          -0.25
+  Levels of Logic:              21.00
+  Critical Path Length:          0.65
+  Critical Path Slack:          -0.18
   Critical Path Clk Period:      0.50
-  Total Negative Slack:         -3.42
-  No. of Violating Paths:       17.00
+  Total Negative Slack:         -2.46
+  No. of Violating Paths:       16.00
   Worst Hold Violation:          0.00
   Total Hold Violation:          0.00
   No. of Hold Violations:        0.00
@@ -23,14 +23,14 @@ Date   : Fri Dec 11 17:24:09 2026
 
   Cell Count
   -----------------------------------
-  Hierarchical Cell Count:          3
-  Hierarchical Port Count:        153
-  Leaf Cell Count:                769
-  Buf/Inv Cell Count:             194
-  Buf Cell Count:                   1
-  Inv Cell Count:                 193
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:                989
+  Buf/Inv Cell Count:             275
+  Buf Cell Count:                  10
+  Inv Cell Count:                 265
   CT Buf/Inv Cell Count:            0
-  Combinational Cell Count:       687
+  Combinational Cell Count:       907
   Sequential Cell Count:           82
   Macro Count:                      0
   -----------------------------------
@@ -38,21 +38,21 @@ Date   : Fri Dec 11 17:24:09 2026
 
   Area
   -----------------------------------
-  Combinational Area:     1555.920025
-  Noncombinational Area:   634.679991
-  Buf/Inv Area:            245.520009
-  Total Buffer Area:             2.16
-  Total Inverter Area:         243.36
+  Combinational Area:     2103.840033
+  Noncombinational Area:   641.159988
+  Buf/Inv Area:            361.800013
+  Total Buffer Area:            18.00
+  Total Inverter Area:         343.80
   Macro/Black Box Area:      0.000000
   Net Area:                  0.000000
   -----------------------------------
-  Cell Area:              2190.600016
-  Design Area:            2190.600016
+  Cell Area:              2745.000021
+  Design Area:            2745.000021
 
 
   Design Rules
   -----------------------------------
-  Total Number of Nets:           790
+  Total Number of Nets:          1007
   Nets With Violations:             0
   Max Trans Violations:             0
   Max Cap Violations:               0
@@ -63,16 +63,16 @@ Date   : Fri Dec 11 17:24:09 2026
 
   Compile CPU Statistics
   -----------------------------------------
-  Resource Sharing:                    0.04
-  Logic Optimization:                  4.89
-  Mapping Optimization:               38.25
+  Resource Sharing:                    0.06
+  Logic Optimization:                  6.30
+  Mapping Optimization:               80.91
   -----------------------------------------
-  Overall Compile Time:               51.35
-  Overall Compile Wall Clock Time:    51.79
+  Overall Compile Time:               95.92
+  Overall Compile Wall Clock Time:    96.40
 
   --------------------------------------------------------------------
 
-  Design  WNS: 0.25  TNS: 3.42  Number of Violating Paths: 17
+  Design  WNS: 0.18  TNS: 2.46  Number of Violating Paths: 16
 
 
   Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
