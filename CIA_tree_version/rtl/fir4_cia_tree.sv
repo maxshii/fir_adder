@@ -2,7 +2,7 @@
 // keep the same input and output and the same input and output registers
 // change the combinational addition part to something more optimal
 // refer to Fig. 11.42(a) in W&H
-module fir_4_cia_tree #(parameter w=16)(
+module fir4_cia_tree #(parameter w=16)(
   input                      clk,
                              reset,
   input         [w-1:0] a,
