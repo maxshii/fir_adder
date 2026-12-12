@@ -1,4 +1,4 @@
-set top_module fir4rca_u
+set top_module fir4_cia_tree
 set rtlPath "./rtl"
 
 # Target library (TSMC 65nm worst-case corner)
