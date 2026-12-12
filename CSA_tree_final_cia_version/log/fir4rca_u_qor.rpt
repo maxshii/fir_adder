@@ -1,0 +1,83 @@
+ 
+****************************************
+Report : qor
+Design : fir4rca_u
+Version: Q-2019.12-SP5-3
+Date   : Fri Dec 11 19:08:25 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              12.00
+  Critical Path Length:          0.66
+  Critical Path Slack:          -0.19
+  Critical Path Clk Period:      0.50
+  Total Negative Slack:         -2.86
+  No. of Violating Paths:       17.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:                695
+  Buf/Inv Cell Count:             197
+  Buf Cell Count:                   4
+  Inv Cell Count:                 193
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:       613
+  Sequential Cell Count:           82
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:     1289.160018
+  Noncombinational Area:   643.319987
+  Buf/Inv Area:            226.800009
+  Total Buffer Area:             7.20
+  Total Inverter Area:         219.60
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:              1932.480005
+  Design Area:            1932.480005
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:           713
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: ieng6-ece-13.ucsd.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.09
+  Logic Optimization:                  2.41
+  Mapping Optimization:               26.56
+  -----------------------------------------
+  Overall Compile Time:               37.82
+  Overall Compile Wall Clock Time:    38.25
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.19  TNS: 2.86  Number of Violating Paths: 17
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1
