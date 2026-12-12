@@ -7,7 +7,7 @@ Report : power
         -analysis_effort low
 Design : fir4rca_u
 Version: Q-2019.12-SP5-3
-Date   : Fri Dec 11 18:00:42 2026
+Date   : Fri Dec 11 19:16:32 2026
 ****************************************
 
 
@@ -33,12 +33,12 @@ Power-specific unit information :
     Leakage Power Units = 1nW
 
 
-  Cell Internal Power  =   1.4667 mW   (81%)
-  Net Switching Power  = 350.0649 uW   (19%)
+  Cell Internal Power  =   1.5962 mW   (78%)
+  Net Switching Power  = 457.2711 uW   (22%)
                          ---------
-Total Dynamic Power    =   1.8168 mW  (100%)
+Total Dynamic Power    =   2.0534 mW  (100%)
 
-Cell Leakage Power     =  24.5663 uW
+Cell Leakage Power     =  33.8155 uW
 
 
                  Internal         Switching           Leakage            Total
@@ -48,9 +48,9 @@ io_pad             0.0000            0.0000            0.0000            0.0000 
 memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
 clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)
-register           1.2511            0.1634        7.2314e+03            1.4218  (  77.21%)
+register           1.2843            0.1743        7.8489e+03            1.4664  (  70.26%)
 sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
-combinational      0.2156            0.1866        1.7335e+04            0.4196  (  22.79%)
+combinational      0.3119            0.2830        2.5967e+04            0.6208  (  29.74%)
 --------------------------------------------------------------------------------------------------
-Total              1.4667 mW         0.3501 mW     2.4566e+04 nW         1.8414 mW
+Total              1.5962 mW         0.4573 mW     3.3816e+04 nW         2.0873 mW
 1
