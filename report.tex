@@ -1,0 +1,113 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{1E3A5F}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=accent
+}
+
+\title{\textbf{ECE 260A Lab 3: Adder Optimization for a 4-Tap, 16-Bit FIR Filter}}
+\author{Max Shi\\\url{https://github.com/maxshii/fir_adder}}
+\date{}
+
+\begin{document}
+\maketitle
+
+
+\section{Introduction and Synthesis Setup}
+
+The objective of this lab is to design and optimize the combinational adder logic for a 4-tap, 16-bit averaging FIR filter targeting a $0.5\text{ ns}$ ($2\text{ GHz}$) clock period. The design must balance delay, power, and area (PPA) without introducing severe trade-offs. Excessive series logic forces the synthesis tool to upsize cells and insert buffers to meet timing, inflating both area and power. Conversely, overly complex parallel adder topologies can add significant area and leakage overhead without proportional speed gains at a 16-bit word width.
+
+All architectures were implemented in SystemVerilog using the standard flip-flop design in the reference implementation and synthesized in Synopsys Design Compiler targeting the TSMC 65\,nm worst-case library (\texttt{tcbn65gpluswc.db}). To ensure a fair comparison against the reference design, all runs used the identical constraint file running the same .tcl given in the lab instructions.
+
+Because \texttt{-no\_autoungroup} prevents Design Compiler from optimizing across submodule boundaries, custom combinational adders were inlined into the top-level module using SystemVerilog \texttt{function automatic} blocks. Functional equivalence was verified prior to synthesis using the provided testbench.
+
+\section{Architecture Exploration}
+
+The reference design (\texttt{fir4rca\_u}) uses two 16-bit ripple-carry adders (RCAs) in parallel to sum pairs of taps, followed by a behavioral \texttt{+} operator for the final 17-bit addition. While an RCA has minimal structural gate count, its long serial carry chain creates a long delay, forcing Design Compiler to aggressively upsize cells.
+
+Several alternative carry-propagate adders (CPAs) were evaluated for the 16-bit operand width:
+\begin{itemize}
+    \item \textbf{Parallel-Prefix Adders (Kogge-Stone, Brent-Kung):} Eliminated due to their substantial area and wiring overhead relative to the modest speed benefit at 16 bits, as well as project time constraints.
+    \item \textbf{Carry-Lookahead (CLA) and Carry-Skip Adders:} At 16 bits, CLA and carry-skip offer comparable delay, with CLA incurring higher area and fan-in complexity. Carry-increment was prioritized over carry-skip for its faster inter-block carry path and modest area overhead.
+    \item \textbf{Carry-Increment Adder (CIA):} Selected as the primary custom CPA. Compared to a Carry-Select Adder (CSLA), a CIA achieves the same block-skipping carry speed while eliminating the duplicate $c_{\text{in}}=1$ ripple adders and 2:1 multiplexers, replacing them with a compact incrementer stage.
+    \item \textbf{Carry-Save Adder (CSA):} Particularly well suited for a 4-tap FIR filter because it reduces four operands down to two rows, avoiding horizontal carry propagation until a single final CPA stage.
+\end{itemize}
+
+\section{Implementation Details}
+
+\subsection{Carry-Increment Adder (CIA) Variants}
+
+Three CIA-based 4-operand tree variants were implemented, each using two 16-bit adders in Stage 1 and one 17-bit adder in Stage 2:
+\begin{enumerate}
+    \item \textbf{Bitwise CIA Tree:} The 16-bit CIA (\texttt{cia\_16}) uses a uniform 4-4-4-4 block partition, and the 17-bit CIA (\texttt{cia\_17}) uses a 4-4-4-5 partition. Bitwise propagate ($p_k = a_k \oplus b_k$) and generate ($g_k = a_k \cdot b_k$) signals are computed in parallel. Group 0 computes its sum and carry-out directly using the known carry-in. Upper blocks speculatively compute their local carry chain and tentative sum assuming $c_{\text{in}} = 0$, while simultaneously precomputing propagate prefixes ($\text{pp}$) that indicate whether an incoming carry-in will propagate through all preceding bits of the block. Once the inter-block carry arrives, each block updates its carry-out in one AND-OR stage and conditionally flips its tentative sum bits in one AND-XOR stage.
+    \item \textbf{Bitwise CIA Tree with Behavioral \texttt{+} Final Adder:} Keeps the two bitwise \texttt{cia\_16} blocks in Stage 1, but replaces \texttt{cia\_17} in Stage 2 with a behavioral \texttt{+} operator to evaluate how DesignWare optimizes the final stage.
+    \item \textbf{Behavioral \texttt{+} CIA Tree:} Implements the same 4-4-4-4 and 4-4-4-5 block structure, but writes each block's $c_{\text{in}}=0$ addition and subsequent carry-in increment using behavioral \texttt{+} operators (\texttt{s0 + c\_grp}) instead of explicit bitwise \texttt{pp} prefix logic.
+\end{enumerate}
+
+\subsection{Carry-Save Adder (CSA) Variants}
+
+The CSA front-end uses two cascaded 3:2 CSA stages. Stage 1 reduces three taps ($a_r, b_r, c_r$) into a sum vector and a shifted carry vector. Stage 2 reduces those two vectors with the fourth tap ($d_r$) into a final sum vector and carry vector. Because the shifted carry vector always has a \texttt{0} in bit 0, the least significant output bit passes directly to the output, leaving only a single 16-bit final addition. Two final CPAs were tested:
+\begin{enumerate}
+    \item \textbf{CSA Tree with Behavioral \texttt{+} Final Adder:} Uses a behavioral \texttt{+} operator for the final carry-propagate addition.
+    \item \textbf{CSA Tree with Bitwise CIA Final Adder:} Replaces the final \texttt{+} with the flattened bitwise \texttt{cia\_16} function.
+\end{enumerate}
+
+\section{Synthesis Results and Analysis}
+
+Table~\ref{tab:ppa} summarizes the post-synthesis PPA metrics across all six designs at the $0.5\text{ ns}$ clock target.
+
+\begin{table}[htbp]
+\centering
+\caption{Post-Synthesis PPA Comparison at $0.5\text{ ns}$ Clock Target (TSMC 65\,nm WC)}
+\label{tab:ppa}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Metric} & \textbf{Ref. RCA} & \textbf{CIA Tree} & \textbf{CIA Tree} & \textbf{CIA Tree} & \textbf{CSA Tree} & \textbf{CSA Tree} \\
+ & \textbf{(Behav. \texttt{+})} & \textbf{(Bitwise)} & \textbf{(Final \texttt{+})} & \textbf{(with \texttt{+})} & \textbf{(Final \texttt{+})*} & \textbf{(Final CIA)} \\
+\midrule
+WNS (ns) & $-0.18$ & $-0.20$ & $-0.18$ & $-0.24$ & $-0.19$ & $-0.18$ \\
+Total Power (mW) & 1.92 & 1.84 & 1.92 & 2.09 & \textbf{1.75} & 1.86 \\
+Leakage Power ($\mu$W) & 28.9 & 24.6 & 28.9 & 33.8 & \textbf{20.0} & 24.4 \\
+Comb. Area  & 2103.8 & 1757.2 & 2103.8 & 2458.1 & \textbf{1289.2} & 1566.0 \\
+\# Comb. Cells & 907 & 781 & 907 & 980 & \textbf{613} & 658 \\
+Total Area  & 2745.0 & 2391.8 & 2745.0 & 3109.7 & \textbf{1932.5} & 2209.3 \\
+\bottomrule
+\multicolumn{7}{@{}l}{\scriptsize *Chosen final design.}
+\end{tabular}
+\end{table}
+
+\subsection{CIA Tree Analysis}
+
+The bitwise CIA tree achieved $12.9\%$ lower total area ($2391.8$ vs.\ $2745.0\,\mu\text{m}^2$), $14.9\%$ lower leakage power ($24.6$ vs.\ $28.9\,\mu\text{W}$), and $4.2\%$ lower total power ($1.84$ vs.\ $1.92\text{ mW}$) than the reference RCA, while trailing in WNS by $20\text{ ps}$ ($-0.20\text{ ns}$ vs.\ $-0.18\text{ ns}$). Although a CIA has more theoretical gates than an RCA, its shallower carry chain required far less drive-strength upsizing from Design Compiler.
+
+Replacing the final \texttt{cia\_17} with a behavioral \texttt{+} produced metrics identical to the reference RCA across every category. Even though \texttt{report\_resources} confirmed distinct elaborations (a single \texttt{add\_x\_1} versus 68 1-bit \texttt{add\_x\_*} entries in the reference), inlining the first-stage CIA via \texttt{function automatic} removed hierarchy boundaries, allowing \texttt{compile\_ultra} to dissolve the flat combinational cone and converge to the same 907-cell DesignWare-backed network.
+
+The behavioral \texttt{+} CIA tree performed worst across all metrics ($-0.24\text{ ns}$ WNS, $3109.7\,$ total area, $33.8\,\mu\text{W}$ leakage). Expressing the block increment as \texttt{s0 + c\_grp} broke the parallel \texttt{pp} prefix precomputation, forcing the incrementer to wait for \texttt{s0} and ripple \texttt{c\_grp} through small sequential adders. Facing the worst intrinsic slack, Design Compiler heavily upsized cells (average combinational cell area rose to $2.51$).
+
+
+\subsection{CSA Tree Analysis and Final Selection}
+
+Both CSA architectures outperformed all 3-adder trees because eliminating intermediate carry propagation left only a single 16-bit carry-propagate stage.
+
+Compared to the reference RCA, the \textbf{CSA tree with behavioral \texttt{+} final adder} reduced total area by \textbf{29.6\%} ($1932.5$ vs.\ $2745.0\,\mu\text{m}^2$), combinational area by \textbf{38.7\%}, combinational cell count by \textbf{32.4\%}, leakage power by \textbf{30.8\%} ($20.0$ vs.\ $28.9\,\mu\text{W}$), and total power by \textbf{8.9\%} ($1.75$ vs.\ $1.92\text{ mW}$), while incurring only a $10\text{ ps}$ WNS difference ($-0.19\text{ ns}$ vs.\ $-0.18\text{ ns}$, a $1.5\%$ increase in actual critical path delay from $0.68\text{ ns}$ to $0.69\text{ ns}$).
+
+Replacing the CSA's final \texttt{+} with the bitwise \texttt{cia\_16} recovered that $10\text{ ps}$ to match the reference's $-0.18\text{ ns}$ WNS while still cutting total area by $19.5\%$ and leakage by $15.6\%$ relative to the reference. Comparing the two CSA variants directly, however, the bitwise CIA final adder improved actual critical path delay by only $1.45\%$ ($0.68\text{ ns}$ vs.\ $0.69\text{ ns}$) at the cost of $6.3\%$ higher total power ($+0.11\text{ mW}$), $22.0\%$ higher leakage power ($+4.4\,\mu\text{W}$), and $14.3\%$ larger total area ($+276.8\,\mu\text{m}^2$). Notably, combinational cell count rose by only $7.3\%$ ($658$ vs.\ $613$), whereas combinational area rose by $21.5\%$ (increasing average combinational cell area from $2.10$ to $2.38\,\mu\text{m}^2$), indicating that Design Compiler closed the $10\text{ ps}$ gap primarily by upsizing cells along the critical path.
+
+\section{Conclusion and Future Work}
+
+The \textbf{CSA tree with a behavioral \texttt{+} final adder} is selected as the final design. It delivers the strongest overall PPA balance, cutting nearly $30\%$ of total area and over $30\%$ of leakage power relative to the reference RCA for a negligible $10\text{ ps}$ ($1.5\%$) delay trade-off. Future work could explore replacing the two cascaded 3:2 CSA stages with a balanced XOR-MUX 4:2 compressor to cut one XOR level from the front-end critical path, as well as evaluating variable-width CIA partitions (e.g., 2-2-3-4-5) or parallel-prefix final adders to push WNS past $-0.18\text{ ns}$ without sacrificing area efficiency.
+
+\end{document}
