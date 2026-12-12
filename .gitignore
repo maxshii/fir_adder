@@ -7,6 +7,10 @@
 *.db
 *.out.sdc
 
+*.aux
+*.fdb_latexmk
+*.fls
+*.gz
 
 
 # Prerequisites
