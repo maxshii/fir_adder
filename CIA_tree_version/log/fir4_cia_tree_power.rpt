@@ -1,0 +1,61 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: There is no defined clock in the design. (PWR-80)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : fir4_cia_tree
+Version: Q-2019.12-SP5-3
+Date   : Fri Dec 11 16:56:43 2026
+****************************************
+
+
+Library(s) Used:
+
+    tcbn65gpluswc (File: /home/linux/ieng6/ECE260A_FA26_001/public/lab3_setup/libraries/db/tcbn65gpluswc.db)
+
+
+Operating Conditions: WCCOM   Library: tcbn65gpluswc
+Wire Load Model Mode: segmented
+
+Design        Wire Load Model            Library
+------------------------------------------------
+fir4_cia_tree          ZeroWireload      tcbn65gpluswc
+cia_16_1               ZeroWireload      tcbn65gpluswc
+cia_17                 ZeroWireload      tcbn65gpluswc
+cia_16_0               ZeroWireload      tcbn65gpluswc
+
+
+Global Operating Voltage = 0.9  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+  Cell Internal Power  =  41.5047 uW   (88%)
+  Net Switching Power  =   5.6257 uW   (12%)
+                         ---------
+Total Dynamic Power    =  47.1303 uW  (100%)
+
+Cell Leakage Power     =  10.2462 uW
+
+Information: report_power power group summary does not include estimated clock tree power. (PWR-789)
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)
+register           0.0000            0.0000            0.0000            0.0000  (   0.00%)
+sequential     3.4573e-02        3.7705e-03        4.5416e+03        4.2885e-02  (  74.74%)
+combinational  6.9320e-03        1.8551e-03        5.7046e+03        1.4492e-02  (  25.26%)
+--------------------------------------------------------------------------------------------------
+Total          4.1505e-02 mW     5.6257e-03 mW     1.0246e+04 nW     5.7377e-02 mW
+1
