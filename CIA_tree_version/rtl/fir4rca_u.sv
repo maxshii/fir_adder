@@ -1,4 +1,4 @@
-// ECE260A Lab 3
+// ECE260A Lab 3 - Carry increment adder tree
 // keep the same input and output and the same input and output registers
 // change the combinational addition part to something more optimal
 // refer to Fig. 11.42(a) in W&H
@@ -12,6 +12,7 @@ module fir4rca_u #(parameter w=16)(
 
 // carry increment adder tree
   wire [w:0] sum0, sum1;
+  wire [w+1:0] sum;
 
   cia_16 adder0 (
     .a(ar),
@@ -31,7 +32,7 @@ module fir4rca_u #(parameter w=16)(
     .a(sum0),
     .b(sum1),
     .c_in(1'b0),
-    .s(s)
+    .s(sum)
   );
 
 // sequential logic -- standardized for everyone
