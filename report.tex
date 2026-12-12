@@ -30,7 +30,7 @@ The objective of this lab is to design and optimize the combinational adder logi
 
 All architectures were implemented in SystemVerilog using the standard flip-flop design in the reference implementation and synthesized in Synopsys Design Compiler targeting the TSMC 65\,nm worst-case library (\texttt{tcbn65gpluswc.db}). To ensure a fair comparison against the reference design, all runs used the identical constraint file running the same .tcl given in the lab instructions.
 
-Because \texttt{-no\_autoungroup} prevents Design Compiler from optimizing across submodule boundaries, custom combinational adders were inlined into the top-level module using SystemVerilog \texttt{function automatic} blocks. Functional equivalence was verified prior to synthesis using the provided testbench.
+Because \texttt{-no\_autoungroup} prevents Design Compiler from optimizing across submodule boundaries, custom combinational adders were inlined into the top-level module using SystemVerilog \texttt{function automatic} blocks. Functional equivalence was verified prior to synthesis using the provided testbench via EDA Playground.
 
 \section{Architecture Exploration}
 
